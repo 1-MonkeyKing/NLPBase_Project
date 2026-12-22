@@ -21,7 +21,16 @@ ngram_range = 2
 
 # 实现：生成n-gram特征、
 def create_ngram(input_list):
-    pass
+    # 1 通过滑动窗口，获取n-gram特征
+    # i = 0	input_list[0:]	[1,3,2,1,5,3]
+    # i = 1	input_list[1:]	[3,2,1,5,3]
+    sliced_lists = [input_list[i:] for i in range(ngram_range)]         # range(2) 就是只有0和1
+
+    # 2 使用zip函数对切片列表进行组合
+    ngram_tuples = zip(*sliced_lists)
+
+    #3 转化为集合（集合可以去重）
+    return set(ngram_tuples)
 
 if __name__ == "__main__":
 
@@ -30,6 +39,9 @@ if __name__ == "__main__":
 
     # 调用函数生成n-gram特征
     result = create_ngram(input_list)
+
+    # 输出结果
+    print(result)
 
 
 
